@@ -4,18 +4,19 @@
 
 using namespace std;
 
-template<typename T>
+template<typename _T>
 class Stack {
 private:
 
-    using reference  = T&;
+    using reference    = _T&;
+    using value_type   = _T;
 
-    Vector<T> data_;
+    Vector<value_type> data_;
 
 public:
     Stack() {};
 
-    void push(T val) {
+    void push(value_type val) {
         data_.push_back(val);
     }
 
@@ -23,13 +24,12 @@ public:
         return data_[data_.size() - 1];
     }
 
-    T pop() {
+    value_type pop() {
         if (isEmpty())
             throw std::runtime_error("stack underflow");
         return data_.pop_back();
     }
 
-    bool isEmpty() {
-        return data_.size() == 0;
-    }
+    constexpr bool 
+    isEmpty() noexcept { return data_.size() == 0; }
 };
