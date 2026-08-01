@@ -10,12 +10,19 @@ private:
 
     using reference    = _T&;
     using value_type   = _T;
+    // using const_reference = const _T&;
 
     Vector<value_type> data_;
 
 public:
     Stack() {};
 
+    Stack& operator=(const Stack<value_type>& other) {
+        if (this == &other) return *this;
+        this->data_ = other.data_;
+        return *this;
+    }
+    
     void push(value_type val) {
         data_.push_back(val);
     }
